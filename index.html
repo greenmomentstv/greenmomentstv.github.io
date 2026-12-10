@@ -284,6 +284,11 @@
       gap: 18px;
     }
 
+    .gallery-cta {
+      margin-top: 28px;
+      text-align: center;
+    }
+
     .short-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -547,45 +552,6 @@
       color: var(--text-dim);
     }
 
-    form.contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-soft);
-      background: rgba(7, 15, 11, 0.65);
-      color: var(--text-cream);
-      font-family: inherit;
-      font-size: 0.94rem;
-      transition: var(--transition);
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--moss-bright);
-    }
-
-    .form-status {
-      font-size: 0.88rem;
-      color: var(--moss-bright);
-      min-height: 20px;
-    }
-
     footer {
       border-top: 1px solid var(--border-soft);
       padding: 28px 0 38px;
@@ -690,7 +656,7 @@
         <a href="#shorts">Shorts</a>
         <a href="#calm">Calm Zone</a>
         <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="#community">Community</a>
       </nav>
       <a class="btn btn-primary btn-sm" href="https://youtube.com/@greenmomentstv" target="_blank" rel="noopener noreferrer">
         Subscribe on YouTube
@@ -718,19 +684,25 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Recent Nature Shorts</h2>
-            <p>Tap any vertical clip to watch right here or open it directly on YouTube.</p>
+            <h2>Featured Nature Shorts</h2>
+            <p>Tap any clip to watch right here, or jump to YouTube to explore the full library and leave a comment.</p>
           </div>
         </div>
 
         <div class="filters" role="tablist" aria-label="Filter videos by mood">
           <button class="filter-btn active" data-filter="all">All (6)</button>
-          <button class="filter-btn" data-filter="water">Water & Stream</button>
+          <button class="filter-btn" data-filter="water">Water &amp; Stream</button>
           <button class="filter-btn" data-filter="outdoors">Outdoors</button>
           <button class="filter-btn" data-filter="calm">Calm Moments</button>
         </div>
 
         <div class="shorts-grid" id="shortsGrid"></div>
+
+        <div class="gallery-cta">
+          <a class="btn btn-primary" href="https://youtube.com/@greenmomentstv/shorts" target="_blank" rel="noopener noreferrer">
+            Watch All 1,000+ Videos on YouTube ↗
+          </a>
+        </div>
       </div>
     </section>
 
@@ -797,35 +769,31 @@
               for a few seconds of stillness.
             </p>
             <p class="sub" style="margin-bottom: 0;">
-              New vertical Shorts are shared regularly for phone viewing, headphones, and peaceful background moments.
+              Over 1,000 nature clips and Shorts are shared on YouTube for phone viewing, headphones, and peaceful background moments.
             </p>
           </div>
 
-          <div class="glass-panel" id="contact">
-            <h3>Connect & Message</h3>
-            <p class="sub">Follow the channel or send a note below.</p>
-            <div class="socials-list" style="margin-bottom: 18px;">
+          <div class="glass-panel" id="community">
+            <h3>Join the Conversation on YouTube</h3>
+            <p class="sub">
+              Want to say hello, share where you are watching from, or suggest a nature scene? Leave a comment directly under any video on YouTube—every comment is read and appreciated.
+            </p>
+            <div class="socials-list">
               <a class="social-item" href="https://youtube.com/@greenmomentstv" target="_blank" rel="noopener noreferrer">
                 <div>
-                  <strong>YouTube — @greenmomentstv</strong>
-                  <div class="hint">Shorts, nature clips & calming scenes</div>
+                  <strong>YouTube Channel — @greenmomentstv</strong>
+                  <div class="hint">Subscribe, watch &amp; leave a comment</div>
                 </div>
                 <span class="hint">Open ↗</span>
               </a>
+              <a class="social-item" href="https://youtube.com/@greenmomentstv/shorts" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <strong>Full Library — 1,000+ Nature Shorts</strong>
+                  <div class="hint">Browse every clip and join the comments</div>
+                </div>
+                <span class="hint">Watch ↗</span>
+              </a>
             </div>
-
-            <form class="contact-form" id="contactForm">
-              <div class="field">
-                <label for="senderName">Your Name</label>
-                <input id="senderName" name="name" type="text" placeholder="Alex" required />
-              </div>
-              <div class="field">
-                <label for="senderMessage">Message</label>
-                <textarea id="senderMessage" name="message" rows="3" placeholder="Say hello or share a nature spot idea..." required></textarea>
-              </div>
-              <button class="btn btn-primary btn-sm" type="submit">Prepare Message</button>
-              <div class="form-status" id="formStatus" role="status"></div>
-            </form>
           </div>
         </div>
       </div>
@@ -848,7 +816,7 @@
       <div class="modal-foot">
         <span id="modalDate"></span>
         <a id="modalYoutubeLink" href="https://youtube.com/@greenmomentstv" target="_blank" rel="noopener noreferrer">
-          Watch on YouTube ↗
+          Comment on YouTube ↗
         </a>
       </div>
     </div>
@@ -1120,17 +1088,6 @@
       if (masterGain && audioCtx) {
         masterGain.gain.setTargetAtTime((val / 100) * 0.25, audioCtx.currentTime, 0.04);
       }
-    });
-
-    const contactForm = document.getElementById("contactForm");
-    const formStatus = document.getElementById("formStatus");
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("senderName").value.trim();
-      const msg = document.getElementById("senderMessage").value.trim();
-      if (!name || !msg) return;
-      formStatus.textContent = `Note ready from ${name}. You can also reach out directly on @greenmomentstv on YouTube.`;
-      contactForm.reset();
     });
 
     const canvas = document.getElementById("fireflies");
